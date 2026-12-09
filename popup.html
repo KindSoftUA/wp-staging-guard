@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>WP Staging vs Production Guard</title>
+<style>
+   body {
+     width: 340px;
+     margin: 0;
+     padding: 14px;
+     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+     background: #f8fafc;
+     color: #0f172a;
+     font-size: 13px;
+   }
+   h1 {
+     font-size: 15px;
+     margin: 0 0 10px;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+   }
+   .field {
+     margin-bottom: 12px;
+   }
+   label {
+     display: block;
+     font-weight: 600;
+     margin-bottom: 4px;
+     font-size: 12px;
+   }
+   .badge-stg { color: #15803d; }
+   .badge-prd { color: #b91c1c; }
+   textarea {
+     width: 100%;
+     height: 54px;
+     box-sizing: border-box;
+     border: 1px solid #cbd5e1;
+     border-radius: 6px;
+     padding: 6px;
+     font-family: monospace;
+     font-size: 12px;
+     resize: vertical;
+   }
+   .hint {
+     font-size: 11px;
+     color: #64748b;
+     margin-top: 3px;
+   }
+   .options {
+     display: flex;
+     flex-direction: column;
+     gap: 6px;
+     margin-bottom: 12px;
+     background: #fff;
+     padding: 8px;
+     border: 1px solid #e2e8f0;
+     border-radius: 6px;
+   }
+   .options label {
+     font-weight: 400;
+     margin: 0;
+     display: flex;
+     align-items: center;
+     gap: 6px;
+     cursor: pointer;
+   }
+   .quick-add {
+     background: #fff;
+     border: 1px solid #e2e8f0;
+     border-radius: 6px;
+     padding: 8px;
+     margin-bottom: 12px;
+   }
+   .quick-host {
+     font-size: 11px;
+     color: #475569;
+     margin-bottom: 6px;
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+   }
+   .quick-host strong {
+     color: #0f172a;
+     font-family: monospace;
+   }
+   .quick-actions {
+     display: flex;
+     gap: 6px;
+   }
+   .btn-quick {
+     flex: 1;
+     border: none;
+     border-radius: 5px;
+     padding: 6px 8px;
+     font-size: 12px;
+     font-weight: 600;
+     cursor: pointer;
+     color: #fff;
+   }
+   .btn-stg {
+     background: #16a34a;
+   }
+   .btn-stg:hover {
+     background: #15803d;
+   }
+   .btn-prd {
+     background: #dc2626;
+   }
+   .btn-prd:hover {
+     background: #b91c1c;
+   }
+   .btn-save {
+     width: 100%;
+     background: #2563eb;
+     color: #fff;
+     border: none;
+     padding: 8px;
+     border-radius: 6px;
+     font-weight: 600;
+     cursor: pointer;
+   }
+   .btn-save:hover {
+     background: #1d4ed8;
+   }
+   .status {
+     text-align: center;
+     color: #15803d;
+     font-size: 12px;
+     margin-top: 6px;
+     min-height: 16px;
+   }
+   footer {
+     margin-top: 10px;
+     padding-top: 8px;
+     border-top: 1px solid #e2e8f0;
+     text-align: center;
+     font-size: 11px;
+     color: #64748b;
+   }
+   footer a {
+     color: #2563eb;
+     text-decoration: none;
+   }
+</style>
+</head>
+<body>
+<h1>
+<span>WP Environment Guard</span>
+<label style="font-weight:400; font-size:12px; margin:0; cursor:pointer;">
+<input type="checkbox" id="enabled" checked /> Active
+</label>
+</h1>
+<div class="quick-add" id="quickAdd" hidden>
+ <div class="quick-host">Current site: <strong id="quickHost"></strong></div>
+ <div class="quick-actions">
+  <button type="button" class="btn-quick btn-stg" id="addCurrentStaging">+ Staging</button>
+  <button type="button" class="btn-quick btn-prd" id="addCurrentProd">+ Production</button>
+ </div>
+</div>
+<div class="field">
+<label for="stagingDomains" class="badge-stg">● STAGING Domains / URLs / Keywords</label>
+<textarea id="stagingDomains" placeholder="staging.&#10;.local&#10;.test&#10;dev.&#10;https://staging.example.com"></textarea>
+<div class="hint">Domains, keywords, wildcards (*.local), or full URLs (http/https), one per line.</div>
+</div>
+<div class="field">
+<label for="prodDomains" class="badge-prd">● PRODUCTION Domains / URLs</label>
+<textarea id="prodDomains" placeholder="clientwebsite.com&#10;https://myagency.com"></textarea>
+<div class="hint">Domains, keywords, wildcards, or full URLs for live sites (Red alert).</div>
+</div>
+<div class="options">
+<label>
+<input type="checkbox" id="wpAdminOnly" />
+     Highlight only inside <code>/wp-admin</code>
+</label>
+<label>
+<input type="checkbox" id="showBorder" checked />
+     Show screen edge border frame
+</label>
+</div>
+<button id="saveBtn" class="btn-save">Save Rules</button>
+<div class="status" id="status"></div>
+<footer>
+   Built by <a href="https://kindsoftua.com/?utm_source=chrome_extension&utm_medium=extension_popup&utm_campaign=wp_staging" target="_blank" rel="noopener">KindSoftUA — White-Label WordPress Dev Team</a>
+</footer>
+<script src="popup.js"></script>
+</body>
+</html>
