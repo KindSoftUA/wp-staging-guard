@@ -1,6 +1,6 @@
 # WP Staging vs Production Guard 🛡️
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/wp-staging-vs-production/oadnpmkmijkcjmkennemlajokieccjcc)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-34A853?style=flat-square)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Developed by KindSoftUA](https://img.shields.io/badge/Built%20by-KindSoftUA-0A0A0A?style=flat-square)](https://kindsoftua.com/)
