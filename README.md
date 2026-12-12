@@ -26,7 +26,7 @@ Making live edits, deleting test orders, or pushing configuration changes on a p
 ## 🚀 Installation
 
 ### From Chrome Web Store (Recommended)
-1. Open the **[WP Staging vs Production Guard page on the Chrome Web Store](https://chromewebstore.google.com/)**.
+1. Open the **[WP Staging vs Production Guard page on the Chrome Web Store](https://chromewebstore.google.com/detail/wp-staging-vs-production/oadnpmkmijkcjmkennemlajokieccjcc)**.
 2. Click **Add to Chrome** → **Add extension**.
 3. Pin the extension icon to your Chrome toolbar for quick access.
 
